@@ -19,47 +19,56 @@ print (welcome_message)
 while True:
     calc=input("Mode: ").lower()
 
-    if calc=="1":
-        #Let's use float so we can input eanven decimal numbers
-        a=float(input("Write here the first number: "))
-        b=float(input("Write here the second number: "))
-        result=(a+b)
-        print ("The result is: ", result)
+    #I will add try so, after, i will add except to avoid crashing the program if there are some errors
+    try:
+        if calc=="1":
+            #Let's use float so we can input eanven decimal numbers
+            a=float(input("Write here the first number: "))
+            b=float(input("Write here the second number: "))
+            result=(a+b)
+            print ("The result is: ", result)
 
-    #And do the same thing with the others
-    elif calc=="2":
-        a=float(input("Write here the first number: "))
-        b=float(input("Write here the second number: "))
-        result=(a-b)
-        print ("The result is: ", result)
+        #And do the same thing with the others
+        elif calc=="2":
+            a=float(input("Write here the first number: "))
+            b=float(input("Write here the second number: "))
+            result=(a-b)
+            print ("The result is: ", result)
 
-    elif calc=="3":
-        a=float(input("Write here the first number: "))
-        b=float(input("Write here the second number: "))
-        result=(a*b)
-        print ("The result is: ", result)
+        elif calc=="3":
+            a=float(input("Write here the first number: "))
+            b=float(input("Write here the second number: "))
+            result=(a*b)
+            print ("The result is: ", result)
 
-    elif calc=="4":
-        a=float(input("Write here the first number: "))
-        b=float(input("Write here the second number: "))
-        result=(a/b)
-        print ("The result is: ", result)
+        elif calc=="4":
+            a=float(input("Write here the first number: "))
+            b=float(input("Write here the second number: "))
+            result=(a/b)
+            print ("The result is: ", result)
 
-    elif calc=="5":
-        a=float(input("Write here the base: "))
-        b=float(input("Write here the exponent: "))
-        result=(a**b)
-        print ("The result is: ", result)
+        elif calc=="5":
+            a=float(input("Write here the base: "))
+            b=float(input("Write here the exponent: "))
+            result=(a**b)
+            print ("The result is: ", result)
 
-    elif calc=="6":
-        a=float(input("Write here the number: "))
-        sq= sqrt (a)
-        print ("Result: ", sq)
+        elif calc=="6":
+            a=float(input("Write here the number: "))
+            sq= sqrt (a)
+            print ("Result: ", sq)
 
-    #This is what happens if the user says exit
-    elif calc == "exit":
-        print ("Bye!")
-        break
+        #This is what happens if the user says exit
+        elif calc == "exit":
+            print ("Bye!")
+            break
 
-    else:
-        print ("Command not found")
+        else:
+            print ("Command not found")
+
+    except ValueError:
+        print ("Write a valid number (no letters)")
+    except ZeroDivisionError:
+        print ("Can't devide for 0")
+    except OverflowError:
+        print ("The number is too big!")
